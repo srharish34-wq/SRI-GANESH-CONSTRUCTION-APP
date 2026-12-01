@@ -1,0 +1,107 @@
+/* Sri Ganesh Constructions: premium 3D layer. Load AFTER styles.css */
+:root{--gold:#f4e900;--glow:#7166b6}
+html{font-size:112.5%} /* scales every rem-based value; px values are bumped below */
+body{font-size:18px;background:radial-gradient(1200px 700px at 85% -5%,#e6e0ff 0%,transparent 60%),radial-gradient(900px 600px at -10% 30%,#fff9b8 0%,transparent 55%),var(--paper)}
+
+/* Scroll progress bar */
+.scroll-progress{position:fixed;top:0;left:0;height:4px;width:0;background:linear-gradient(90deg,#51488e,#f4e900);z-index:100;box-shadow:0 0 14px #f4e900aa}
+
+/* Bigger type */
+.brand strong{font-size:18px}.brand small{font-size:11px}
+.nav-links{font-size:16px}.nav-links>a{font-size:16px}
+.nav-cta{padding:16px 26px}
+.eyebrow{font-size:13px}
+.hero h1{font-size:clamp(56px,7.4vw,104px);line-height:1.02}
+.hero-lead{font-size:20px;max-width:580px}
+.button{font-size:16px;padding:20px 30px}
+.text-link{font-size:15px}
+.hero-proof{font-size:14px}.hero-proof strong{font-size:15px}
+.hero-store-link small{font-size:11px}.hero-store-link strong{font-size:18px}
+.hero-image-caption{font-size:11px}
+.intro-inner>p{font-size:12px}
+.intro-inner h2{font-size:clamp(34px,5vw,62px)}
+.section-heading h2{font-size:clamp(44px,5.6vw,76px)}
+.section-heading>p{font-size:17px;max-width:420px}
+.feature-card{min-height:430px;padding:30px}
+.feature-card h3{font-size:25px}.feature-card>p{font-size:16px;max-width:360px}
+.card-index{font-size:11px}
+.mini-total small,.mini-total span{font-size:11px}.mini-total b{font-size:30px}
+.mini-stats b{font-size:17px}.mini-stats small{font-size:11px}
+.step h3{font-size:25px}.step p{font-size:16px;max-width:300px}.step-no{font-size:13px}
+.screen-caption strong{font-size:17px}.screen-caption small{font-size:13px}
+.benefit-card h3{font-size:22px}.benefit-card p{font-size:16px}
+.difference-point h3{font-size:23px}.difference-point p{font-size:16px}
+.orbit-label{font-size:11px}
+.monitoring-copy>p{font-size:17px}.monitoring-points strong{font-size:17px}.monitoring-points small{font-size:14px}
+.role-card{min-height:290px}.role-card h3{font-size:22px}.role-card p{font-size:15px;max-width:280px}
+.cta-content p{font-size:17px}.cta-content h2{font-size:clamp(48px,6vw,80px)}
+.download-disclaimer{font-size:13px}
+.site-footer>p{font-size:15px}.footer-bottom{font-size:13px}
+.playstore-coming strong{font-size:18px}.playstore-coming small{font-size:10px}
+
+/* Premium headline gradient */
+.hero h1 span,.section-heading h2 span,.intro-inner h2 span{background:linear-gradient(100deg,#51488e 0%,#9a8be8 55%,#c9b800 100%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;background-size:200% 100%;animation:shine 6s linear infinite}
+.how-section .section-heading h2 span,.difference-section .section-heading h2 span{background:linear-gradient(100deg,#f4e900,#fff6a0,#f4e900);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;background-size:200% 100%}
+@keyframes shine{to{background-position:-200% 0}}
+
+/* 3D tilt cards (driven by premium.js) */
+.tilt{transform-style:preserve-3d;will-change:transform;transition:transform .25s ease-out,box-shadow .3s}
+.tilt.is-tilting{transition:transform .06s linear}
+.feature-card,.benefit-card,.role-card{transform-style:preserve-3d}
+.feature-card h3,.feature-icon,.benefit-icon,.role-icon{transform:translateZ(34px)}
+.feature-card:hover,.benefit-card:hover,.role-card:hover{box-shadow:0 40px 80px #211d4b30,0 0 0 1px #7166b633}
+.tilt .shine{position:absolute;inset:0;pointer-events:none;border-radius:inherit;background:radial-gradient(420px circle at var(--mx,50%) var(--my,50%),rgba(255,255,255,.55),transparent 45%);opacity:0;transition:opacity .3s;mix-blend-mode:soft-light}
+.tilt:hover .shine{opacity:1}
+
+/* Layered 3D sections */
+.features,.benefits-section .section-wrap,.roles-inner{perspective:1600px}
+.reveal{transform:translateY(60px) rotateX(14deg) scale(.96);transform-origin:50% 100%;transition:opacity .9s ease,transform 1s cubic-bezier(.2,.8,.2,1)}
+.reveal.visible{transform:none}
+
+/* Hero depth */
+.hero-visual-promo{transform-style:preserve-3d}
+.hero-visual-promo .hero-3d-art{will-change:transform}
+.orbit{animation:spin 26s linear infinite}
+.orbit-b{animation-duration:38s;animation-direction:reverse}
+@keyframes spin{to{transform:rotate(332deg)}}
+.hero-image-caption{animation:float 5s ease-in-out infinite}
+
+/* Floating 3D shapes */
+.fx-shape{position:absolute;pointer-events:none;z-index:0;border-radius:24%;background:linear-gradient(135deg,#7166b6,#211d4b);box-shadow:inset -8px -10px 18px #0006,inset 6px 6px 14px #fff4,0 26px 40px #211d4b33;animation:tumble 14s ease-in-out infinite}
+.fx-shape.y{background:linear-gradient(135deg,#fff75a,#d9c900)}
+@keyframes tumble{0%,100%{transform:translate3d(0,0,0) rotateX(0) rotateY(0) rotateZ(0)}50%{transform:translate3d(0,-34px,60px) rotateX(200deg) rotateY(160deg) rotateZ(90deg)}}
+.hero{isolation:isolate}
+
+/* Dark sections: moving glow */
+.how-section,.difference-section{background:radial-gradient(700px 400px at 20% 0%,#3a3290 0%,transparent 60%),#211d4b}
+.how-section:after,.difference-section:after{content:'';position:absolute;inset:0;background:linear-gradient(115deg,transparent 35%,#ffffff0d 50%,transparent 65%);background-size:250% 100%;animation:sweep 9s linear infinite;pointer-events:none}
+@keyframes sweep{from{background-position:150% 0}to{background-position:-150% 0}}
+
+/* Orb gets deeper 3D */
+.difference-orb{animation:orbFloat 7s ease-in-out infinite}
+@keyframes orbFloat{50%{transform:translateY(-16px) rotateX(8deg) rotateY(-8deg)}}
+
+/* Final CTA pulse */
+.cta-logo{animation:logoSpin 9s ease-in-out infinite}
+@keyframes logoSpin{50%{transform:translateY(-50%) rotate(8deg) scale(1.06)}}
+.button-primary,.nav-cta,.button-light{position:relative;overflow:hidden}
+.button-primary:after,.nav-cta:after,.button-light:after{content:'';position:absolute;top:0;left:-70%;width:50%;height:100%;background:linear-gradient(100deg,transparent,#ffffff55,transparent);transform:skewX(-20deg);animation:btnShine 3.6s ease-in-out infinite}
+@keyframes btnShine{0%,60%{left:-70%}100%{left:140%}}
+
+/* Keep phones readable */
+@media(max-width:900px){.feature-card{min-height:380px}.section-heading>p{max-width:none}}
+@media(max-width:650px){
+  body{font-size:16px}
+  .hero h1{font-size:clamp(46px,14vw,66px)}
+  .hero-lead{font-size:17px}
+  .section-heading h2{font-size:42px}
+  .intro-inner h2{font-size:32px}
+  .feature-card h3,.step h3{font-size:22px}
+  .feature-card>p,.step p,.benefit-card p,.difference-point p{font-size:15px}
+  .role-card h3{font-size:17px}.role-card p{font-size:13px}
+  .screen-caption strong{font-size:14px}.screen-caption small{font-size:11px}
+  .nav-links>a{font-size:16px}
+  .fx-shape{display:none}
+  .reveal{transform:translateY(34px)}
+}
+@media(prefers-reduced-motion:reduce){.fx-shape,.orbit,.difference-orb,.cta-logo,.button-primary:after,.nav-cta:after,.button-light:after,.how-section:after,.difference-section:after,.hero h1 span{animation:none!important}.reveal{transform:none}.tilt{transform:none!important}}
