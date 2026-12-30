@@ -154,3 +154,14 @@ body{font-size:18px;background:radial-gradient(1200px 700px at 85% -5%,#e6e0ff 0
   .nav-links>a{font-size:16px;padding:12px 6px}
   .nav-links .nav-cta{text-align:center;margin-top:8px}
 }
+
+/* Stop sideways scrolling on mobile */
+html,body{max-width:100%;overflow-x:hidden}
+html,body,main,.site-footer{overflow-x:clip}
+img{max-width:100%}
+
+@media(max-width:650px){
+  .hero>*,.feature-grid>*,.benefit-grid>*,.difference-layout>*,.monitoring-layout>*,.footer-grid>*{min-width:0}
+  .hero-visual-promo .hero-3d-art{width:100%;max-width:100%;margin-left:0;transform:none}
+  .difference-orb{width:min(260px,72vw)}
+}
