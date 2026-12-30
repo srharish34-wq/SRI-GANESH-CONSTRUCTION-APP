@@ -165,3 +165,10 @@ img{max-width:100%}
   .hero-visual-promo .hero-3d-art{width:100%;max-width:100%;margin-left:0;transform:none}
   .difference-orb{width:min(260px,72vw)}
 }
+
+/* Fix: page showing in only half of the phone screen */
+body{position:relative}
+
+@media(max-width:900px){
+  .page-glow{display:none}
+}
